@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LabCore LIMS — Laboratory Equipment &amp; RFID Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="app-body">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"/>
+              <path d="M10 3v6.5L5.2 17.6A2 2 0 0 0 6.9 20.5h10.2a2 2 0 0 0 1.7-2.9L14 9.5V3"/>
+              <path d="M8.5 14h7"/>
+            </svg>
+          </span>
+          <div>
+            <div class="brand-name">LabCore <span class="brand-version">LIMS</span></div>
+            <div class="brand-sub">RFID Asset Control</div>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-section-label">Workspace</div>
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="terminal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12a10 10 0 0 1 20 0"/><path d="M6 12a6 6 0 0 1 12 0"/><path d="M10 12a2 2 0 0 1 4 0"/><path d="M12 12v7"/></svg>
+          <span>RFID Terminal</span>
+          <span class="nav-pill live hidden" id="navLiveBadge">LIVE</span>
+        </button>
+
+        <div class="nav-section-label">Registries</div>
+        <button class="nav-item" data-view="equipment">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+          <span>Equipment Assets</span>
+          <span class="nav-count" id="navEquipCount">0</span>
+        </button>
+        <button class="nav-item" data-view="students">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Student Directory</span>
+          <span class="nav-count" id="navStudentCount">0</span>
+        </button>
+
+        <div class="nav-section-label">Compliance</div>
+        <button class="nav-item" data-view="audit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Custody Audit Log</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="device-card">
+          <div class="device-card-head">
+            <span class="status-dot online" id="syncDot"></span>
+            <span class="device-label">RFID Controller</span>
+          </div>
+          <div class="device-id mono" id="deviceIdLabel">LAB_DEVICE_01</div>
+          <div class="device-sync" id="lastSyncTime">Syncing...</div>
+        </div>
+
+        <div class="operator-row">
+          <div class="operator-info">
+            <div class="operator-avatar">LA</div>
+            <div>
+              <div class="operator-name">Lab Admin</div>
+              <div class="operator-role">Authenticated</div>
+            </div>
+          </div>
+          <a href="/logout" class="logout-btn" title="Sign out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="menuToggle" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="viewTitle">Laboratory Overview</h1>
+            <p class="page-subtitle" id="viewSubtitle">Real-time asset availability, active RFID custody, and transaction telemetry</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="lab-env-badge" title="Laboratory RFID Instrumentation Network">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
+            <span>LAB-01</span>
+          </div>
+          <div class="clock-chip mono" id="liveClock">--:--:--</div>
+          <div class="topbar-actions">
+            <button class="btn btn-primary btn-sm" onclick="startScan('ISSUE')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              <span>Issue Asset</span>
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="startScan('RETURN')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+              <span>Return Asset</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- VIEW: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <!-- KPI Grid -->
+          <div class="kpi-grid">
+            <article class="kpi-card accent-blue">
+              <div class="kpi-head">
+                <span class="kpi-label">Active Equipment</span>
+                <span class="kpi-icon blue" title="Laboratory Microscope &amp; Instruments">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="total">0</div>
+              <div class="kpi-foot">
+                <div class="progress-track"><div class="progress-fill" id="utilizationBar" style="width:0%"></div></div>
+                <span class="kpi-meta" id="utilizationText">0% in use</span>
+              </div>
+            </article>
+
+            <article class="kpi-card accent-teal">
+              <div class="kpi-head">
+                <span class="kpi-label">Available Assets</span>
+                <span class="kpi-icon emerald" title="Calibrated &amp; Ready">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v6.5L5.2 17.6A2 2 0 0 0 6.9 20.5h10.2a2 2 0 0 0 1.7-2.9L14 9.5V3"/><path d="M8.5 14h7"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="available">0</div>
+              <div class="kpi-foot"><span class="badge badge-success">Ready for Checkout</span></div>
+            </article>
+
+            <article class="kpi-card accent-amber">
+              <div class="kpi-head">
+                <span class="kpi-label">Currently Issued</span>
+                <span class="kpi-icon amber" title="Active Signal / Oscilloscope Custody">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2.5-6 4 12 3-8 2 2H22"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="occupiedCount">0</div>
+              <div class="kpi-foot"><span class="badge badge-warning">In Active Custody</span></div>
+            </article>
+
+            <article class="kpi-card accent-indigo">
+              <div class="kpi-head">
+                <span class="kpi-label">Authorized Students</span>
+                <span class="kpi-icon indigo" title="Lab Personnel RFID Badges">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="studentsCount">0</div>
+              <div class="kpi-foot"><span class="badge badge-info">RFID Cleared</span></div>
+            </article>
+          </div>
+
+          <!-- Dashboard 2-column primary row -->
+          <div class="dashboard-grid">
+            <!-- Live RFID Transaction Terminal Card -->
+            <section class="card terminal-card">
+              <div class="card-header">
+                <div>
+                  <h2>RFID Transaction Terminal</h2>
+                  <p class="card-subtitle">Initiate a hardware-verified issue or return session</p>
+                </div>
+                <span class="status-pill idle" id="dashSessionBadge">IDLE</span>
+              </div>
+
+              <div class="terminal-controls">
+                <button class="btn btn-primary" id="btnIssueDash" onclick="startScan('ISSUE')">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  <span>Issue Equipment</span>
+                </button>
+                <button class="btn btn-secondary" id="btnReturnDash" onclick="startScan('RETURN')">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                  <span>Return Equipment</span>
+                </button>
+                <button class="btn btn-danger-ghost" id="btnCancelDash" onclick="cancelScan()" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                  <span>Cancel</span>
+                </button>
+              </div>
+
+              <div class="stepper" id="dashStepper">
+                <div class="step" id="step1">
+                  <div class="step-num">1</div>
+                  <div class="step-info">
+                    <strong>Mode</strong>
+                    <span id="step1Label">Select Issue / Return</span>
+                  </div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step2">
+                  <div class="step-num">2</div>
+                  <div class="step-info">
+                    <strong>Student Badge</strong>
+                    <span id="step2Label">Awaiting card</span>
+                  </div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step3">
+                  <div class="step-num">3</div>
+                  <div class="step-info">
+                    <strong>Equipment Tag</strong>
+                    <span id="step3Label">Awaiting tag</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="terminal-readout" id="scanStatusBox">
+                <div class="readout-icon" id="readoutIcon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12a10 10 0 0 1 20 0"/><path d="M6 12a6 6 0 0 1 12 0"/><path d="M10 12a2 2 0 0 1 4 0"/></svg>
+                </div>
+                <div class="readout-body">
+                  <div class="readout-title" id="scanMessage">No active scan session. Ready for RFID operation.</div>
+                  <div class="readout-meta mono" id="scanMeta">Controller: LAB_DEVICE_01</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Currently Occupied Equipment Card -->
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Currently Occupied Equipment</h2>
+                  <p class="card-subtitle">Assets presently checked out to students</p>
+                </div>
+                <button class="btn-link" onclick="switchView('equipment')">Manage Assets →</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Asset</th>
+                      <th>RFID UID</th>
+                      <th>Custodian</th>
+                      <th>Elapsed</th>
+                      <th class="text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="occupiedTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Recent Transactions -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recent Custody Activity</h2>
+                <p class="card-subtitle">Latest 15 laboratory equipment checkout and return events</p>
+              </div>
+              <button class="btn-link" onclick="switchView('audit')">Full Audit Log →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Equipment</th>
+                    <th>Student</th>
+                    <th>Issued At</th>
+                    <th>Returned At</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- VIEW: DEDICATED RFID TERMINAL -->
+        <section class="view" id="view-terminal">
+          <div class="terminal-layout">
+            <section class="card terminal-hero-card">
+              <div class="card-header">
+                <div>
+                  <h2>Hardware RFID Transaction Console</h2>
+                  <p class="card-subtitle">Two-stage NFC/RFID badge and tag verification workflow</p>
+                </div>
+                <span class="status-pill idle" id="termSessionBadge">IDLE</span>
+              </div>
+
+              <div class="terminal-actions-lg">
+                <button class="action-tile issue" onclick="startScan('ISSUE')">
+                  <div class="tile-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  </div>
+                  <div>
+                    <strong>Start ISSUE Session</strong>
+                    <span>Check out an equipment asset to a verified student</span>
+                  </div>
+                </button>
+                <button class="action-tile return" onclick="startScan('RETURN')">
+                  <div class="tile-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                  </div>
+                  <div>
+                    <strong>Start RETURN Session</strong>
+                    <span>Verify custodian badge and check equipment back in</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="terminal-readout large" id="termStatusBox">
+                <div class="readout-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12a10 10 0 0 1 20 0"/><path d="M6 12a6 6 0 0 1 12 0"/><path d="M10 12a2 2 0 0 1 4 0"/></svg>
+                </div>
+                <div class="readout-body">
+                  <div class="readout-title" id="termScanMessage">Reader standing by. Choose ISSUE or RETURN above.</div>
+                  <div class="readout-meta mono" id="termScanMeta">Session: None • Device: LAB_DEVICE_01</div>
+                </div>
+                <button class="btn btn-danger-ghost" id="btnCancelTerm" onclick="cancelScan()" disabled>Cancel Session</button>
+              </div>
+
+              <div class="protocol-notes">
+                <div class="protocol-item">
+                  <strong>Step 1 — Initiate</strong>
+                  <span>Dashboard creates an exclusive session locked to <span class="mono">LAB_DEVICE_01</span>.</span>
+                </div>
+                <div class="protocol-item">
+                  <strong>Step 2 — Student Card</strong>
+                  <span>Student taps personal RFID badge; active status is verified.</span>
+                </div>
+                <div class="protocol-item">
+                  <strong>Step 3 — Equipment Tag</strong>
+                  <span>Equipment RFID tag is scanned; custody state updates atomically.</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Open Checkouts</h2>
+                  <p class="card-subtitle">Items eligible for RETURN</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Equipment</th>
+                      <th>Custodian</th>
+                      <th>Issued At</th>
+                    </tr>
+                  </thead>
+                  <tbody id="termOccupiedTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW: EQUIPMENT INVENTORY -->
+        <section class="view" id="view-equipment">
+          <section class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="equipmentSearch" placeholder="Filter by code, name, or RFID UID...">
+                </div>
+                <div class="filter-pills" id="equipmentFilters">
+                  <button class="filter-pill active" data-filter="all">All</button>
+                  <button class="filter-pill" data-filter="available">Available</button>
+                  <button class="filter-pill" data-filter="occupied">Occupied</button>
+                  <button class="filter-pill" data-filter="inactive">Inactive</button>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="openRecordModal('equipment')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>Register Equipment</span>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Asset Code</th>
+                    <th>Equipment Name</th>
+                    <th>RFID Tag UID</th>
+                    <th>Custody Status</th>
+                    <th>Registry State</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="equipmentTable"></tbody>
+              </table>
+            </div>
+            <p class="table-footnote">Deactivating an asset preserves its historical custody log. Assets currently on loan must be returned before deactivation.</p>
+          </section>
+        </section>
+
+        <!-- VIEW: STUDENT DIRECTORY -->
+        <section class="view" id="view-students">
+          <section class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="studentsSearch" placeholder="Filter by student code, name, or RFID UID...">
+                </div>
+                <div class="filter-pills" id="studentFilters">
+                  <button class="filter-pill active" data-filter="all">All</button>
+                  <button class="filter-pill" data-filter="active">Active</button>
+                  <button class="filter-pill" data-filter="loans">With Open Loans</button>
+                  <button class="filter-pill" data-filter="inactive">Inactive</button>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="openRecordModal('students')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>Register Student</span>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>RFID Badge UID</th>
+                    <th>Open Loans</th>
+                    <th>Registry State</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTable"></tbody>
+              </table>
+            </div>
+            <p class="table-footnote">Students with outstanding equipment loans cannot be deactivated until all items are returned.</p>
+          </section>
+        </section>
+
+        <!-- VIEW: AUDIT LOG -->
+        <section class="view" id="view-audit">
+          <section class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="auditSearch" placeholder="Search transactions by student or equipment...">
+                </div>
+                <div class="filter-pills" id="auditFilters">
+                  <button class="filter-pill active" data-filter="all">All Events</button>
+                  <button class="filter-pill" data-filter="ISSUED">Issued</button>
+                  <button class="filter-pill" data-filter="RETURNED">Returned</button>
+                </div>
+              </div>
+              <button class="btn btn-outline" onclick="exportAuditCsv()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export CSV</span>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tx ID</th>
+                    <th>Equipment</th>
+                    <th>Student</th>
+                    <th>Issued At</th>
+                    <th>Returned At</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Record Add / Edit Modal -->
+  <div class="modal-backdrop hidden" id="recordModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">Register Record</h3>
+          <p id="modalSubtitle">Enter identifier and RFID hardware UID</p>
+        </div>
+        <button class="icon-btn" type="button" onclick="closeRecordModal()" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="recordForm" class="modal-body">
+        <input type="hidden" id="modalKind">
+        <input type="hidden" id="modalRecordId">
+
+        <div class="form-group">
+          <label for="modalCode" id="modalCodeLabel">Identifier Code</label>
+          <input id="modalCode" class="mono" placeholder="e.g. E3" required>
+        </div>
+
+        <div class="form-group">
+          <label for="modalName" id="modalNameLabel">Display Name</label>
+          <input id="modalName" placeholder="e.g. Digital Oscilloscope" required>
+        </div>
+
+        <div class="form-group">
+          <label for="modalUid">RFID Hardware UID (Hex)</label>
+          <input id="modalUid" class="mono" placeholder="e.g. 0A1A8F04" required>
+          <span class="field-hint">Colons, spaces, and dashes are automatically stripped and normalized.</span>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeRecordModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modalSubmitBtn">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

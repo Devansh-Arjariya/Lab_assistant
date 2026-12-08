@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign In — LabCore LIMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <aside class="login-brand-panel">
+      <div class="login-brand-top">
+        <div class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"/>
+              <path d="M10 3v6.5L5.2 17.6A2 2 0 0 0 6.9 20.5h10.2a2 2 0 0 0 1.7-2.9L14 9.5V3"/>
+              <path d="M8.5 14h7"/>
+            </svg>
+          </span>
+          <div>
+            <div class="brand-name">LabCore <span class="brand-version">LIMS</span></div>
+            <div class="brand-sub">Laboratory Asset &amp; RFID Management</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-hero">
+        <div class="lab-symbol-strip" aria-hidden="true">
+          <span class="lab-symbol-chip" title="Wet &amp; Analytical Lab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+          </span>
+          <span class="lab-symbol-chip" title="Electronic Instrumentation">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2.5-6 4 12 3-8 2 2H22"/></svg>
+          </span>
+          <span class="lab-symbol-chip" title="Molecular &amp; Materials Lab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
+          </span>
+          <span class="lab-symbol-chip" title="RFID Telemetry">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12a10 10 0 0 1 20 0"/><path d="M6 12a6 6 0 0 1 12 0"/><path d="M10 12a2 2 0 0 1 4 0"/></svg>
+          </span>
+          <span class="pill-badge">ISO-Ready Lab LIMS</span>
+        </div>
+        <h1>Precision custody &amp; real-time RFID equipment control.</h1>
+        <p>Manage laboratory instrumentation checkouts, student badge verification, and complete chain-of-custody audit logs from a unified console.</p>
+
+        <div class="login-features">
+          <div class="login-feature">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <strong>Live Dual-Scan Verification</strong>
+              <span>Two-factor RFID handshake for student badge and asset tag</span>
+            </div>
+          </div>
+          <div class="login-feature">
+            <div class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h8"/></svg>
+            </div>
+            <div>
+              <strong>Immutable Custody Audit Trail</strong>
+              <span>Preserves historical issuance and return timestamps</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-brand-footer">
+        <span class="status-dot online"></span>
+        <span>Local Lab Network • Hardware Sync Ready</span>
+      </div>
+    </aside>
+
+    <main class="login-form-panel">
+      <form method="post" class="login-card">
+        <div class="login-card-header">
+          <div class="mobile-brand">
+            <span class="brand-mark small">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3h6"/>
+                <path d="M10 3v6.5L5.2 17.6A2 2 0 0 0 6.9 20.5h10.2a2 2 0 0 0 1.7-2.9L14 9.5V3"/>
+              </svg>
+            </span>
+            <span>LabCore LIMS</span>
+          </div>
+          <h2>Administrator Sign In</h2>
+          <p>Enter your lab administrator credentials to access the management console.</p>
+        </div>
+
+        {% with messages=get_flashed_messages() %}
+          {% if messages %}
+            <div class="alert-banner error" role="alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <div>{% for m in messages %}<span>{{ m }}</span>{% endfor %}</div>
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <div class="form-group">
+          <label for="adminPassword">Administrator Password</label>
+          <div class="input-with-action">
+            <input id="adminPassword" type="password" name="password" placeholder="Enter administrator password" autocomplete="current-password" required autofocus>
+            <button type="button" class="input-action-btn" id="togglePw" aria-label="Toggle password visibility" title="Show/Hide password">
+              <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <span>Sign In to Console</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+
+        <div class="login-meta">
+          <span>Protected Laboratory Terminal</span>
+          <span class="mono">SQLite • Flask</span>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const pw = document.getElementById('adminPassword');
+    const btn = document.getElementById('togglePw');
+    if (pw && btn) {
+      btn.addEventListener('click', () => {
+        const show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(show));
+      });
+    }
+  </script>
+</body>
+</html>
